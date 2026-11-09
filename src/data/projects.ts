@@ -34,7 +34,7 @@ export const projects: Project[] = [
     name: "Hcoin",
     desc: "基于 ERC20 的公链存证工具，MetaMask、WalletConnect 这些钱包都能用。",
     meta: "开发中",
-    url: "https://s.huckops.xyz",
+    url: "https://hcoin.huckops.xyz",
   },
 ];
 
