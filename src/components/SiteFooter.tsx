@@ -1,39 +1,70 @@
-import { display } from "../theme";
+import { display, mono } from "../theme";
+
+const socials = [
+  {
+    href: "https://github.com/huckops",
+    icon: "fa-brands fa-github",
+    label: "GitHub",
+  },
+  {
+    href: "https://t.me/Huck",
+    icon: "fa-brands fa-telegram",
+    label: "Telegram",
+  },
+  {
+    href: "https://blog.huckops.xyz",
+    icon: "fa-solid fa-feather",
+    label: "博客",
+  },
+  {
+    href: "mailto:huck@huckops.com",
+    icon: "fa-solid fa-envelope",
+    label: "Email",
+  },
+];
 
 export default function SiteFooter() {
   return (
-    <footer className="mt-20 border-t border-stone-200 pt-10">
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div className="mb-2 text-[0.7rem] uppercase tracking-[0.25em] text-zinc-400">
-            联系
+    <footer className="mt-24 border-t border-zinc-800/70">
+      <div className="mx-auto w-full max-w-5xl px-6 py-12 sm:px-8">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <div
+              className={`${mono} text-[0.7rem] uppercase tracking-[0.25em] text-zinc-500`}
+            >
+              联系 / Contact
+            </div>
+            <a
+              href="mailto:huck@huckops.com"
+              className={`ignore ${display} mt-3 inline-block text-2xl font-medium text-zinc-100 underline decoration-zinc-700 underline-offset-8 transition-colors hover:text-violet-300 hover:decoration-violet-400`}
+            >
+              huck@huckops.com
+            </a>
           </div>
-          <a
-            href="mailto:huck@huckops.com"
-            className={`ignore ${display} text-2xl text-zinc-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-zinc-900`}
-          >
-            huck@huckops.com
-          </a>
+
+          <div className="flex gap-2.5">
+            {socials.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                aria-label={s.label}
+                title={s.label}
+                className="ignore flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-800 text-zinc-500 transition-all hover:-translate-y-0.5 hover:border-violet-500/50 hover:text-violet-300"
+              >
+                <i className={s.icon} />
+              </a>
+            ))}
+          </div>
         </div>
-        <nav className="flex gap-5 text-[0.95rem] text-zinc-500">
-          <a
-            href="https://github.com/huckops"
-            className="ignore transition-colors hover:text-zinc-900"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://t.me/Huck"
-            className="ignore transition-colors hover:text-zinc-900"
-          >
-            Telegram
-          </a>
-        </nav>
+
+        <div className="mt-10 flex flex-col gap-2 border-t border-zinc-800/60 pt-6 text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} <span className="ignore">HuckOps</span>{" "}
+            · All rights reserved.
+          </p>
+          <p className={mono}>Built with React + Tailwind CSS</p>
+        </div>
       </div>
-      <p className="mt-10 text-[0.75rem] text-zinc-400">
-        © {new Date().getFullYear()} <span className="ignore">HuckOps</span>. All
-        rights reserved.
-      </p>
     </footer>
   );
 }
